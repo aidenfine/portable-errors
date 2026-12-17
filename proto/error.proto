@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option go_package = "github.com/aidenfine/portable-errors/proto";
+
+package error;
+
+message SendErrorRequest {
+    string error = 1;
+}
+
+message ErrorServiceSendErrorResponse {
+    string error = 1;
+    string timestamp =2;
+}
+
+service ErrorService {
+    rpc SendError (SendErrorRequest) returns (ErrorServiceSendErrorResponse){}
+}
