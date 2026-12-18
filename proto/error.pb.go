@@ -21,50 +21,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type SendErrorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Error         string                 `protobuf:"bytes,1,opt,name=error,proto3" json:"error,omitempty"` // TODO: instead of a string send a structured error
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SendErrorRequest) Reset() {
-	*x = SendErrorRequest{}
-	mi := &file_proto_error_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SendErrorRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SendErrorRequest) ProtoMessage() {}
-
-func (x *SendErrorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_error_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SendErrorRequest.ProtoReflect.Descriptor instead.
-func (*SendErrorRequest) Descriptor() ([]byte, []int) {
-	return file_proto_error_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *SendErrorRequest) GetError() string {
-	if x != nil {
-		return x.Error
-	}
-	return ""
-}
-
 type EncodedError struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
@@ -76,7 +32,7 @@ type EncodedError struct {
 
 func (x *EncodedError) Reset() {
 	*x = EncodedError{}
-	mi := &file_proto_error_proto_msgTypes[1]
+	mi := &file_proto_error_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -88,7 +44,7 @@ func (x *EncodedError) String() string {
 func (*EncodedError) ProtoMessage() {}
 
 func (x *EncodedError) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_error_proto_msgTypes[1]
+	mi := &file_proto_error_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -101,7 +57,7 @@ func (x *EncodedError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EncodedError.ProtoReflect.Descriptor instead.
 func (*EncodedError) Descriptor() ([]byte, []int) {
-	return file_proto_error_proto_rawDescGZIP(), []int{1}
+	return file_proto_error_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *EncodedError) GetMessage() string {
@@ -125,29 +81,31 @@ func (x *EncodedError) GetCause() *EncodedError {
 	return nil
 }
 
-type ErrorServiceSendErrorResponse struct {
+type EncodedErrorResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Error         string                 `protobuf:"bytes,1,opt,name=error,proto3" json:"error,omitempty"`
-	Timestamp     string                 `protobuf:"bytes,2,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Cause         *EncodedError          `protobuf:"bytes,3,opt,name=cause,proto3" json:"cause,omitempty"`
+	Timestamp     string                 `protobuf:"bytes,4,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ErrorServiceSendErrorResponse) Reset() {
-	*x = ErrorServiceSendErrorResponse{}
-	mi := &file_proto_error_proto_msgTypes[2]
+func (x *EncodedErrorResponse) Reset() {
+	*x = EncodedErrorResponse{}
+	mi := &file_proto_error_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ErrorServiceSendErrorResponse) String() string {
+func (x *EncodedErrorResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ErrorServiceSendErrorResponse) ProtoMessage() {}
+func (*EncodedErrorResponse) ProtoMessage() {}
 
-func (x *ErrorServiceSendErrorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_error_proto_msgTypes[2]
+func (x *EncodedErrorResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_error_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -158,19 +116,33 @@ func (x *ErrorServiceSendErrorResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ErrorServiceSendErrorResponse.ProtoReflect.Descriptor instead.
-func (*ErrorServiceSendErrorResponse) Descriptor() ([]byte, []int) {
-	return file_proto_error_proto_rawDescGZIP(), []int{2}
+// Deprecated: Use EncodedErrorResponse.ProtoReflect.Descriptor instead.
+func (*EncodedErrorResponse) Descriptor() ([]byte, []int) {
+	return file_proto_error_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *ErrorServiceSendErrorResponse) GetError() string {
+func (x *EncodedErrorResponse) GetMessage() string {
 	if x != nil {
-		return x.Error
+		return x.Message
 	}
 	return ""
 }
 
-func (x *ErrorServiceSendErrorResponse) GetTimestamp() string {
+func (x *EncodedErrorResponse) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *EncodedErrorResponse) GetCause() *EncodedError {
+	if x != nil {
+		return x.Cause
+	}
+	return nil
+}
+
+func (x *EncodedErrorResponse) GetTimestamp() string {
 	if x != nil {
 		return x.Timestamp
 	}
@@ -181,18 +153,18 @@ var File_proto_error_proto protoreflect.FileDescriptor
 
 const file_proto_error_proto_rawDesc = "" +
 	"\n" +
-	"\x11proto/error.proto\x12\x05error\"(\n" +
-	"\x10SendErrorRequest\x12\x14\n" +
-	"\x05error\x18\x01 \x01(\tR\x05error\"g\n" +
+	"\x11proto/error.proto\x12\x05error\"g\n" +
 	"\fEncodedError\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12)\n" +
-	"\x05cause\x18\x03 \x01(\v2\x13.error.EncodedErrorR\x05cause\"S\n" +
-	"\x1dErrorServiceSendErrorResponse\x12\x14\n" +
-	"\x05error\x18\x01 \x01(\tR\x05error\x12\x1c\n" +
-	"\ttimestamp\x18\x02 \x01(\tR\ttimestamp2\\\n" +
-	"\fErrorService\x12L\n" +
-	"\tSendError\x12\x17.error.SendErrorRequest\x1a$.error.ErrorServiceSendErrorResponse\"\x00B,Z*github.com/aidenfine/portable-errors/protob\x06proto3"
+	"\x05cause\x18\x03 \x01(\v2\x13.error.EncodedErrorR\x05cause\"\x8d\x01\n" +
+	"\x14EncodedErrorResponse\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12)\n" +
+	"\x05cause\x18\x03 \x01(\v2\x13.error.EncodedErrorR\x05cause\x12\x1c\n" +
+	"\ttimestamp\x18\x04 \x01(\tR\ttimestamp2O\n" +
+	"\fErrorService\x12?\n" +
+	"\tSendError\x12\x13.error.EncodedError\x1a\x1b.error.EncodedErrorResponse\"\x00B,Z*github.com/aidenfine/portable-errors/protob\x06proto3"
 
 var (
 	file_proto_error_proto_rawDescOnce sync.Once
@@ -206,21 +178,21 @@ func file_proto_error_proto_rawDescGZIP() []byte {
 	return file_proto_error_proto_rawDescData
 }
 
-var file_proto_error_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_proto_error_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_proto_error_proto_goTypes = []any{
-	(*SendErrorRequest)(nil),              // 0: error.SendErrorRequest
-	(*EncodedError)(nil),                  // 1: error.EncodedError
-	(*ErrorServiceSendErrorResponse)(nil), // 2: error.ErrorServiceSendErrorResponse
+	(*EncodedError)(nil),         // 0: error.EncodedError
+	(*EncodedErrorResponse)(nil), // 1: error.EncodedErrorResponse
 }
 var file_proto_error_proto_depIdxs = []int32{
-	1, // 0: error.EncodedError.cause:type_name -> error.EncodedError
-	0, // 1: error.ErrorService.SendError:input_type -> error.SendErrorRequest
-	2, // 2: error.ErrorService.SendError:output_type -> error.ErrorServiceSendErrorResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	0, // 0: error.EncodedError.cause:type_name -> error.EncodedError
+	0, // 1: error.EncodedErrorResponse.cause:type_name -> error.EncodedError
+	0, // 2: error.ErrorService.SendError:input_type -> error.EncodedError
+	1, // 3: error.ErrorService.SendError:output_type -> error.EncodedErrorResponse
+	3, // [3:4] is the sub-list for method output_type
+	2, // [2:3] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_proto_error_proto_init() }
@@ -234,7 +206,7 @@ func file_proto_error_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_error_proto_rawDesc), len(file_proto_error_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

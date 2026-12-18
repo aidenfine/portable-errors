@@ -26,7 +26,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ErrorServiceClient interface {
-	SendError(ctx context.Context, in *SendErrorRequest, opts ...grpc.CallOption) (*ErrorServiceSendErrorResponse, error)
+	SendError(ctx context.Context, in *EncodedError, opts ...grpc.CallOption) (*EncodedErrorResponse, error)
 }
 
 type errorServiceClient struct {
@@ -37,9 +37,9 @@ func NewErrorServiceClient(cc grpc.ClientConnInterface) ErrorServiceClient {
 	return &errorServiceClient{cc}
 }
 
-func (c *errorServiceClient) SendError(ctx context.Context, in *SendErrorRequest, opts ...grpc.CallOption) (*ErrorServiceSendErrorResponse, error) {
+func (c *errorServiceClient) SendError(ctx context.Context, in *EncodedError, opts ...grpc.CallOption) (*EncodedErrorResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ErrorServiceSendErrorResponse)
+	out := new(EncodedErrorResponse)
 	err := c.cc.Invoke(ctx, ErrorService_SendError_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -51,7 +51,7 @@ func (c *errorServiceClient) SendError(ctx context.Context, in *SendErrorRequest
 // All implementations must embed UnimplementedErrorServiceServer
 // for forward compatibility.
 type ErrorServiceServer interface {
-	SendError(context.Context, *SendErrorRequest) (*ErrorServiceSendErrorResponse, error)
+	SendError(context.Context, *EncodedError) (*EncodedErrorResponse, error)
 	mustEmbedUnimplementedErrorServiceServer()
 }
 
@@ -62,7 +62,7 @@ type ErrorServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedErrorServiceServer struct{}
 
-func (UnimplementedErrorServiceServer) SendError(context.Context, *SendErrorRequest) (*ErrorServiceSendErrorResponse, error) {
+func (UnimplementedErrorServiceServer) SendError(context.Context, *EncodedError) (*EncodedErrorResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendError not implemented")
 }
 func (UnimplementedErrorServiceServer) mustEmbedUnimplementedErrorServiceServer() {}
@@ -87,7 +87,7 @@ func RegisterErrorServiceServer(s grpc.ServiceRegistrar, srv ErrorServiceServer)
 }
 
 func _ErrorService_SendError_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SendErrorRequest)
+	in := new(EncodedError)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -99,7 +99,7 @@ func _ErrorService_SendError_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: ErrorService_SendError_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ErrorServiceServer).SendError(ctx, req.(*SendErrorRequest))
+		return srv.(ErrorServiceServer).SendError(ctx, req.(*EncodedError))
 	}
 	return interceptor(ctx, in, info, handler)
 }
