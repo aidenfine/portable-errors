@@ -16,11 +16,13 @@ type server struct {
 	pb.UnimplementedErrorServiceServer
 }
 
-func (s *server) SendError(ctx context.Context, req *pb.SendErrorRequest) (*pb.ErrorServiceSendErrorResponse, error) {
-	log.Printf("got request from %s", req.GetError())
+func (s *server) SendError(ctx context.Context, req *pb.EncodedError) (*pb.EncodedErrorResponse, error) {
+	log.Printf("received error: %s", req.GetMessage())
 
-	return &pb.ErrorServiceSendErrorResponse{
-		Error:     req.GetError(),
+	return &pb.EncodedErrorResponse{
+		Message:   req.GetMessage(),
+		Code:      req.GetCode(),
+		Cause:     req.GetCause(),
 		Timestamp: time.Now().Format(time.RFC3339),
 	}, nil
 }
