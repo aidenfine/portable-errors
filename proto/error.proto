@@ -5,7 +5,13 @@ option go_package = "github.com/aidenfine/portable-errors/proto";
 package error;
 
 message SendErrorRequest {
-    string error = 1;
+    string error = 1; // TODO: instead of a string send a structured error
+}
+
+message EncodedError {
+    string message = 1;
+    string code = 2;
+    EncodedError cause = 3;
 }
 
 message ErrorServiceSendErrorResponse {
